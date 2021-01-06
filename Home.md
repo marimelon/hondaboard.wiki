@@ -10,12 +10,12 @@ HondaBoardはHondaBoardは,共有リマインダー機能を有したチャッ�
 
 ## マニュアル
 
-- [ユーザーマニュアルはこちら](./Setup-Manual.md)
+- [ユーザーマニュアルはこちら](./Setup-Manual)
 
-- [セットアップマニュアルはこちら](./User-Manual.md)
+- [セットアップマニュアルはこちら](./User-Manual)
 
 ## リリースページ
 
 [リリースページはこちら](https://github.com/marimelon/hondaboard/releases)
 
-- [v1.0.0](https://github.com/marimelon/hondaboard/releases/v1.0.0)
+<!-- - [v1.0.0](https://github.com/marimelon/hondaboard/releases/v1.0.0)-->
