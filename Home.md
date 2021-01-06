@@ -14,6 +14,11 @@ HondaBoardはHondaBoardは,共有リマインダー機能を有したチャッ�
 
 - [セットアップマニュアルはこちら](./User-Manual)
 
+- [プレゼンテーション資料はこちら](./Presentation)*1
+  
+
+*1 Marpを利用しています.ローカルでご利用ください.
+
 ## リリースページ
 
 [リリースページはこちら](https://github.com/marimelon/hondaboard/releases)

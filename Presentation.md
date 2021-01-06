@@ -1,9 +1,5 @@
 ---
 marp: true
-img[src*='#center'] { 
-    display: block;
-    margin: auto;
-}
 ---
 
 <!--
