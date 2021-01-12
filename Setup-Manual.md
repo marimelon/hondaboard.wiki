@@ -18,6 +18,8 @@ git clone https://github.com/marimelon/hondaboard.git
 
 cd hondaboard
 
+chmod +x ./gradlew
+
 ./gradlew build
 ```
 
