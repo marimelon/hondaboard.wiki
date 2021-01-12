@@ -23,9 +23,14 @@ headingDivider: 1
 - [デモ](#デモ)
 - [技術的な工夫](#技術的な工夫)
 - [チーム開発の振り返り](#チーム開発の振り返り)
-- [Problem](#problem)
-- [Try](#try)
-- [Keep](#keep)
+- [デプロイについて](#デプロイについて)
+- [Github Actions](#github-actions)
+- [情報共有について](#情報共有について)
+- [DoDについて](#dodについて)
+- [Github Projects](#github-projects)
+- [Github Flowの強制.](#github-flowの強制)
+- [その他](#その他)
+- [振り返りまとめ](#振り返りまとめ)
 
 # about HondaBoard
 
@@ -39,11 +44,13 @@ HondaBoardはHondaBoardは,共有リマインダー機能を有したチャッ�
 
 # デモ
 
+[http://150.89.233.203/](http://150.89.233.203/)
+
 デモを行います.
 
 # 技術的な工夫
 
-- 自動デプロイ.(マージされ)
+- Github Actionsを用いて,masterブランチにマージ自動デプロイ.
 
 - チャットページのUI.
 
@@ -51,16 +58,78 @@ HondaBoardはHondaBoardは,共有リマインダー機能を有したチャッ�
 
 # チーム開発の振り返り
 
-# Problem
+- デプロイについて
 
-# Try
+- 情報共有について
 
+- DoDについて
 
+- Github Flowの強制.
 
-# Keep
+- その他
 
-- Githubのドラフトプルリクエストでブランチの実装している情報を共有した.
+# デプロイについて
 
-- GithubProjectを用いたタスク管理.
+問題点: いちいちデプロイするのが面倒だった.
 
-- マニュアルはGithub Wikiで管理.
+解決策: Github Actionsを利用した自動デプロイ
+
+**⇒解決**
+
+# Github Actions
+
+![Acitons](images/Github-Actions.png)
+
+# 情報共有について
+
+問題点: 情報共有が不足していた(Discordを余り利用していなかった).
+
+解決策: Githubのissueや,ドラフトプルリクエストでブランチの実装している情報を共有した.
+
+**⇒解決**
+
+# DoDについて
+
+問題点: 具体的なDoDが定まらなかった.
+
+解決策: 小目標に分割し,Github Projectsで管理.
+
+**⇒解決**
+
+# Github Projects
+
+![Projects](images/Github%20Projects.png)
+
+# Github Flowの強制.
+
+問題点: masterブランチで誤ってコミットしかけることがある.
+
+解決策: Githubのブランチ保護機能を用いて,プルリクエストなしで,masterブランチにプッシュ出来ないようにした.
+
+**⇒解決**
+
+# その他
+
+- Draw.ioを用いたer図と画面遷移図の作成.
+
+- プルリクエスト作成時のビルドチェック(Guthub Actions).
+
+- Github Wikiを用いたマニュアル管理.
+
+- Systemdを用いたデーモン化.
+
+- 起動オプションを利用し,80ポートで公開することにより,ポート指定なしで接続可能.
+
+# 振り返りまとめ
+
+- Githubのissueや,ドラフトプルリクエストでブランチの実装している情報を共有した.
+
+- Github Actionsを利用した自動デプロイ.
+
+- プルリクエスト作成時のビルドチェック(Guthub Actions).
+
+- Github Wikiを用いたマニュアル管理.
+
+- Githubのブランチ保護機能を用いて,プルリクエストなしで,masterブランチにプッシュ出来ないようにした.
+
+**⇒Githubの機能の知識を用いて問題を解決していった.**
