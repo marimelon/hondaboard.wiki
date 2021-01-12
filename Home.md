@@ -10,9 +10,9 @@ HondaBoardはHondaBoardは,共有リマインダー機能を有したチャッ�
 
 ## マニュアル
 
-- [ユーザーマニュアルはこちら](./Setup-Manual)
+- [ユーザーマニュアルはこちら](./User-Manual)
 
-- [セットアップマニュアルはこちら](./User-Manual)
+- [セットアップマニュアルはこちら](./Setup-Manual)
 
 - [プレゼンテーション資料はこちら](./Presentation)*1
   
