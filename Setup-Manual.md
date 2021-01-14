@@ -9,8 +9,6 @@ Step 3は確認作業です.
 
 Step 1(a or b) -> Step 2(l <!--or w--> or a) -> Step 3というフローになります.
 
-##
-
 ## Step 1a ソースコードをクローンしてビルド.
 
 ```bash
@@ -33,7 +31,7 @@ gitが利用できない場合,[ここから](https://github.com/marimelon/honda
 
 [リリースページ](https://github.com/marimelon/hondaboard/releases)
 
-[v1.0.0](https://github.com/marimelon/hondaboard/releases/download/v1.0.0/hondaboard_v1.0.0.jar)
+[v1.0.0](https://github.com/marimelon/hondaboard/releases/download/v1.0.0/hondaboard-v1.0.0.jar)
 
 ## Step 2l デーモン化して実行(Linux)
 
@@ -48,14 +46,14 @@ After=syslog.target
 
 [Service]
 User=root
-ExecStart=/usr/bin/java -jar /home/isdev20/hondaboard/build/libs/hondaboard-0.0.1-SNAPSHOT.jar --server.port=80
+ExecStart=/usr/bin/java -jar /home/isdev20/hondaboard/build/libs/hondaboard-v1.0.0.jar --server.port=80
 SuccessExitStatus=143
 
 [Install]
 WantedBy=multi-user.target
 ```
 
-ここで,/home/isdev20/hondaboard/build/libs/hondaboard-0.0.1-SNAPSHOT.jarはhondaboardアプリケーションのビルド済みバイナリのパスで/usr/bin/javaはJavaのパスです.
+ここで,/home/isdev20/hondaboard/build/libs/hondaboard-v1.0.0.jarはhondaboardアプリケーションのビルド済みバイナリのパスで/usr/bin/javaはJavaのパスです.
 
 Javaのパスは,以下のコマンドにより,調べる事ができます.(Linux)
 
@@ -137,10 +135,10 @@ gcmは,Get-Commandのエイリアスです.
 ## Step 2a ただ実行する.
 
 ```bash
-java -jar hondaboard_v1.0.0.jar --server.port=80
+java -jar hondaboard-v1.0.0.jar --server.port=80
 ```
 
-hondaboard-0.0.1-SNAPSHOT.jarは,ビルド済みバイナリーへのパスです.
+hondaboard-v1.0.0.jarは,ビルド済みバイナリーへのパスです.
 
 ビルド済みバイナリーは,Step1aの手順を実行した場合は通常,hondaboardのディレクトリ直下のbuild直下のlibs以下にjarファイルとして作成されます.
 
