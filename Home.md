@@ -24,4 +24,4 @@ HondaBoardはHondaBoardは,共有リマインダー機能を有したチャッ�
 
 [リリースページはこちら](https://github.com/marimelon/hondaboard/releases)
 
-<!-- - [v1.0.0](https://github.com/marimelon/hondaboard/releases/v1.0.0)-->
+- [v1.0.0](https://github.com/marimelon/hondaboard/releases/v1.0.0)
