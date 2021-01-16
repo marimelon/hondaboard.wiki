@@ -35,6 +35,8 @@ gitが利用できない場合,[ここから](https://github.com/marimelon/honda
 
 通常,ビルド済みバイナリーは,hondaboardのディレクトリ直下のbuild直下libs以下にjarファイルとして作成されます.
 
+v1.0.0のソースからビルドする場合,プロジェクトルートであるhondaboardから/build/libs/hondaboard-v1.0.0.jarです.
+
 ## Step 1a リリースページからビルド済みバイナリーをダウンロード.
 
 以下から,最新版をダウンロード.
@@ -56,22 +58,36 @@ After=syslog.target
 
 [Service]
 User=root
-ExecStart=/usr/bin/java -jar /home/isdev20/hondaboard/build/libs/hondaboard-v1.0.0.jar --server.port=80
+ExecStart=Javaの絶対パス -jar ビルド済みバイナリーまでの絶対パス --server.port=ポート番号
 SuccessExitStatus=143
 
 [Install]
 WantedBy=multi-user.target
 ```
 
-ここで,/home/isdev20/hondaboard/build/libs/hondaboard-v1.0.0.jarはhondaboardアプリケーションのビルド済みバイナリのパスで/usr/bin/javaはJavaのパスです.
-
-Javaのパスは,以下のコマンドにより,調べる事ができます.(Linux)
+Javaのパスは,以下のコマンドにより,調べる事ができます.
 
 ```bash
 which java
 ```
 
 ビルド済みバイナリーは,Step1aの手順を実行した場合は通常,hondaboardのディレクトリ直下からbuild/libs以下にjarファイルとして作成されます.
+
+開発環境で利用したサービスファイルは以下の様になっています.
+
+```bash
+[Unit]
+Description=This is hondaboard.
+After=syslog.target
+
+[Service]
+User=root
+ExecStart=/usr/bin/java -jar /home/isdev20/hondaboard/build/libs/hondaboard-v1.0.0.jar --server.port=80
+SuccessExitStatus=143
+
+[Install]
+WantedBy=multi-user.target
+```
 
 /etc/systemd/system/への書き込みは通常,管理者権限である必要があります.
 
@@ -99,7 +115,7 @@ sudo nano /etc/systemd/system/hondaboard.service
 sudo systemctl daemon-reload
 ```
 
-サービスの開始をするためには,以下のコマンドを実行します.
+サービスの開始をするためには,以下のコマンドを実行します.(以降の.serviceは省略可能です.)
 
 ```bash
 sudo systemctl start hondaboard.service
@@ -151,17 +167,79 @@ gcmは,Get-Commandのエイリアスです.
 ## Step 2a ただ実行する.
 
 ```bash
-java -jar hondaboard-v1.0.0.jar --server.port=80
+java(パスが通っていない場合は絶対パス) -jar ビルド済みバイナリーまでの絶対パス或いは相対パス --server.port=ポート番号
 ```
-
-hondaboard-v1.0.0.jarは,ビルド済みバイナリーへのパスです.
 
 ビルド済みバイナリーは,Step1aの手順を実行した場合は通常,hondaboardのディレクトリ直下のbuild直下のlibs以下にjarファイルとして作成されます.
 
+例としてLinuxでカレントディレクトリにビルド済みバイナリーがあり,80番ポートで起動する場合,以下の様になります.
+
+```bash
+sudo java -jar hondaboard-v1.0.0.jar --server.port=80
+```
+
+一般的に,Linuxでは,1024以下のポートでアプリを起動するには管理者権限が必要です.
+
+そのため,Linuxでは,80番ポートで起動するには管理者権限が必要です.
+
+一般ユーザーから昇格する場合,一般的にsudoを利用します.
+
+Linuxシステムにおいて管理者権限が必要な場合は,コマンド頭にsudoを付けます.
+
+rootである場合,はsudoは不要です.
+
 ## Step 3 hondaboardにアクセスする.
 
-http://サーバーIPアドレス
+http://サーバーIPアドレス:ポート番号
 
 にブラウザからアクセス出来ることを確認します.
 
-アクセス出来ない場合,サーバーのファイアウォールにhttp(80)ポートへのアクセス許可やhondaboardのサービスの状態を確認してください.
+開発環境でのデモのURLは以下の通りです.
+
+http://150.89.233.203/
+
+80番ポートで起動しているため(起動している場合),ポート番号は不要です.
+
+アクセス出来ない場合,サーバーのファイアウォールに該当ポートへのアクセス許可やhondaboardのサービスの状態を確認してください.
+
+Linuxで,ファイアウォールにufwを採用しているシステムで,80番ポート(http)でHondaBoardを起動する場合は,以下のコマンドでアクセスを許可する事が出来ます.
+
+```bash
+sudo ufw allow http
+```
+
+一般ユーザーから昇格する場合,一般的にsudoを利用します.
+
+以降,Linuxシステムにおいて管理者権限が必要な場合は,コマンド頭にsudoを付けます.
+
+rootである場合,はsudoは不要です.
+
+ufwの状態を確認するには,以下のコマンドを実行します.
+
+```bash
+sudo ufw status
+```
+
+ufwに追加したルールを削除したい場合は,以下のコマンドを実行します.
+
+```bash
+sudo ufw delete 状態確認で確認した該当ルールの番号
+```
+
+ufwを再読み込みする場合は,以下のコマンドを実行します.
+
+```bash
+sudo ufw reload
+```
+
+ufwを無効化するには以下のコマンドを実行します.
+
+```bash
+sudo ufw disable
+```
+
+ufwを有効化するには以下のコマンドを実行します.
+
+```bash
+sudo ufw enable
+```
