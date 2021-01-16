@@ -16,11 +16,14 @@ headingDivider: 1
 
 # 目次
 
+<span style="font-size: 20px;">
+
 - [HondaBoard](#hondaboard)
   - [チーム「ちさき研」](#チームちさき研)
 - [目次](#目次)
 - [about HondaBoard](#about-hondaboard)
 - [画面遷移](#画面遷移)
+- [非同期通信](#非同期通信)
 - [デモ](#デモ)
 - [技術的な工夫](#技術的な工夫)
 - [チーム開発の振り返り](#チーム開発の振り返り)
@@ -32,6 +35,8 @@ headingDivider: 1
 - [Github Flowの強制.](#github-flowの強制)
 - [その他](#その他)
 - [振り返りまとめ](#振り返りまとめ)
+
+</span>
 
 # about HondaBoard
 
@@ -46,6 +51,10 @@ HondaBoardはHondaBoardは,共有リマインダー機能を有したチャッ�
 # 画面遷移
 
 ![PageFlow](./images/PageFlow.svg)
+
+# 非同期通信
+
+![Async](./images/Async.svg)
 
 # デモ
 
