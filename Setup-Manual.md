@@ -13,13 +13,13 @@ Step 1(l or a) -> Step 2(l <!--or w--> or a) -> Step 3というフローにな�
 
 - [セットアップマニュアル](#セットアップマニュアル)
   - [目次](#目次)
-  - [Step 1l ソースコードをクローンしてビルド.](#step-1l-ソースコードをクローンしてビルド)
+  - [Step 1l ソースコードをクローンしてビルド(Linux)](#step-1l-ソースコードをクローンしてビルドlinux)
   - [Step 1a リリースページからビルド済みバイナリーをダウンロード.](#step-1a-リリースページからビルド済みバイナリーをダウンロード)
   - [Step 2l デーモン化して実行(Linux)](#step-2l-デーモン化して実行linux)
   - [Step 2a ただ実行する.](#step-2a-ただ実行する)
   - [Step 3 hondaboardにアクセスする.](#step-3-hondaboardにアクセスする)
 
-## Step 1l ソースコードをクローンしてビルド.
+## Step 1l ソースコードをクローンしてビルド(Linux)
 
 ```bash
 git clone https://github.com/marimelon/hondaboard.git
