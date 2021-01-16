@@ -62,7 +62,7 @@ gradlew.bat build
 
 gitが利用できない場合,[ここから](https://github.com/marimelon/hondaboard/archive/master.zip)zipファイルをDLしてください.
 
-通常,ビルド済みバイナリーは,hondaboard\build\libs\jarファイルとして作成されます.
+通常,ビルド済みバイナリーは,hondaboard\build\libs\にjarファイルとして作成されます.
 
 v1.0.0のソースからビルドする場合,プロジェクトルートであるhondaboardから\build\libs\hondaboard-v1.0.0.jarです.
 
@@ -106,7 +106,9 @@ Javaのパスは,以下のコマンドにより,調べる事ができます.
 which java
 ```
 
-ビルド済みバイナリーは,Step1aの手順を実行した場合は通常,hondaboardのディレクトリ直下からbuild/libs以下にjarファイルとして作成されます.
+ビルド済みバイナリーは,[Step 1l](#step-1l-ソースコードをクローンしてビルドlinux)の手順を実行した場合は通常,hondaboard/build/libs/にjarファイルとして作成されます.
+
+v1.0.0のソースからビルドする場合,プロジェクトルートであるhondaboardから/build/libs/hondaboard-v1.0.0.jarです.
 
 開発環境で利用したサービスファイルは以下の様になっています.
 
