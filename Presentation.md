@@ -14,30 +14,6 @@ headingDivider: 1
 
 [marimelon](https://github.com/marimelon) [Yutaro-B18016](https://github.com/Yutaro-B18016) <!--[e1b18004(除名)](https://github.com/e1b18004)-->
 
-# 目次
-
-<span style="font-size: 20px;">
-
-- [HondaBoard](#hondaboard)
-  - [チーム「ちさき研」](#チームちさき研)
-- [目次](#目次)
-- [about HondaBoard](#about-hondaboard)
-- [画面遷移](#画面遷移)
-- [非同期通信](#非同期通信)
-- [デモ](#デモ)
-- [技術的な工夫](#技術的な工夫)
-- [チーム開発の振り返り](#チーム開発の振り返り)
-- [デプロイについて](#デプロイについて)
-- [Github Actions](#github-actions)
-- [情報共有について](#情報共有について)
-- [DoDについて](#dodについて)
-- [Github Projects](#github-projects)
-- [Github Flowの強制.](#github-flowの強制)
-- [その他](#その他)
-- [振り返りまとめ](#振り返りまとめ)
-
-</span>
-
 # about HondaBoard
 
 HondaBoardは，共有リマインダー機能を有したチャットアプリケーションです．
