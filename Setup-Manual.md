@@ -7,19 +7,19 @@ Step 2は,デーモン化するか,ただ実行するだけかにより,分岐�
 
 Step 3は確認作業です.
 
-Step 1(a or b) -> Step 2(l <!--or w--> or a) -> Step 3というフローになります.
+Step 1(l or a) -> Step 2(l <!--or w--> or a) -> Step 3というフローになります.
 
 ## 目次
 
 - [セットアップマニュアル](#セットアップマニュアル)
   - [目次](#目次)
-  - [Step 1a ソースコードをクローンしてビルド.](#step-1a-ソースコードをクローンしてビルド)
-  - [Step 1b リリースページからビルド済みバイナリーをダウンロード.](#step-1b-リリースページからビルド済みバイナリーをダウンロード)
+  - [Step 1l ソースコードをクローンしてビルド.](#step-1l-ソースコードをクローンしてビルド)
+  - [Step 1a リリースページからビルド済みバイナリーをダウンロード.](#step-1a-リリースページからビルド済みバイナリーをダウンロード)
   - [Step 2l デーモン化して実行(Linux)](#step-2l-デーモン化して実行linux)
   - [Step 2a ただ実行する.](#step-2a-ただ実行する)
   - [Step 3 hondaboardにアクセスする.](#step-3-hondaboardにアクセスする)
 
-## Step 1a ソースコードをクローンしてビルド.
+## Step 1l ソースコードをクローンしてビルド.
 
 ```bash
 git clone https://github.com/marimelon/hondaboard.git
@@ -35,7 +35,7 @@ gitが利用できない場合,[ここから](https://github.com/marimelon/honda
 
 通常,ビルド済みバイナリーは,hondaboardのディレクトリ直下のbuild直下libs以下にjarファイルとして作成されます.
 
-## Step 1b リリースページからビルド済みバイナリーをダウンロード.
+## Step 1a リリースページからビルド済みバイナリーをダウンロード.
 
 以下から,最新版をダウンロード.
 
@@ -93,6 +93,12 @@ sudo nano /etc/systemd/system/hondaboard.service
 
 として,開き,前述のサービスファイルを書き込んで保存します.
 
+サービスファイルの変更を適応するには,以下のコマンドを実行します.
+
+```bash
+sudo systemctl daemon-reload
+```
+
 サービスの開始をするためには,以下のコマンドを実行します.
 
 ```bash
@@ -108,7 +114,7 @@ sudo systemctl enable hondaboard.service
 サービスの状態を確認するには,以下のコマンドを実行します.
 
 ```bash
-sudo systemctl status hondaboard.service
+systemctl status hondaboard.service
 ```
 
 サービスを停止するには,以下のコマンドを実行します.
