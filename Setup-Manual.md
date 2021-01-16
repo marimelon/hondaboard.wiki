@@ -1,23 +1,26 @@
 # セットアップマニュアル
 
 セットアップは,Step 1~Step 3の3ステップにより構成されています.
-Step 1には,ソースコードからクローンして,自分でビルドするか,ビルド済みバイナリーをダウンロードするかにより,いずれかを実行します.
 
-Step 2は,デーモン化するか,ただ実行するだけかにより,分岐し,デーモン化する場合は,OSの環境によって分岐します.
+Step1のいずれか1つ->Step2のいずれか1つ->Step3というフローになっています.
 
-Step 3は確認作業です.
+Step 1は,ビルド済みバイナリーをダウンロードする場合は[Step 1a](#step-1a-リリースページからビルド済みバイナリーをダウンロード),ソースコードからビルドする場合は,Linuxなら[Step 1l](#step-1l-ソースコードをクローンしてビルドlinux),Windowsなら[Step 1w](#step-1w-ソースコードをクローンしてビルドwindows)のいずれかを実行します.
 
-Step 1(l or a) -> Step 2(l <!--or w--> or a) -> Step 3というフローになります.
+Step 2は,ただ実行する場合は[Step 2a](#step-2a-ただ実行する),デーモン化する場合は,Linuxなら[Step 2l](#step-2l-デーモン化して実行linux),Windowsではデーモン化しにくいため[Step 2a](#step-2a-ただ実行する)<!--なら[Step 2w](#step-2w-デーモン化して実行windows)-->のいずれかを実行します.
+
+[Step 3](#step-3-hondaboardにアクセスする)は確認作業です.
 
 ## 目次
 
 - [セットアップマニュアル](#セットアップマニュアル)
   - [目次](#目次)
   - [Step 1l ソースコードをクローンしてビルド(Linux)](#step-1l-ソースコードをクローンしてビルドlinux)
-  - [Step 1a リリースページからビルド済みバイナリーをダウンロード.](#step-1a-リリースページからビルド済みバイナリーをダウンロード)
+  - [Step 1w ソースコードをクローンしてビルド(Windows)](#step-1w-ソースコードをクローンしてビルドwindows)
+  - [Step 1a リリースページからビルド済みバイナリーをダウンロード](#step-1a-リリースページからビルド済みバイナリーをダウンロード)
   - [Step 2l デーモン化して実行(Linux)](#step-2l-デーモン化して実行linux)
-  - [Step 2a ただ実行する.](#step-2a-ただ実行する)
-  - [Step 3 hondaboardにアクセスする.](#step-3-hondaboardにアクセスする)
+  - [Step 2a ただ実行する](#step-2a-ただ実行する)
+  - [Step 3 hondaboardにアクセスする](#step-3-hondaboardにアクセスする)
+  - [その他](#その他)
 
 ## Step 1l ソースコードをクローンしてビルド(Linux)
 
@@ -33,11 +36,41 @@ chmod +x ./gradlew
 
 gitが利用できない場合,[ここから](https://github.com/marimelon/hondaboard/archive/master.zip)zipファイルをDLしてください.
 
-通常,ビルド済みバイナリーは,hondaboardのディレクトリ直下のbuild直下libs以下にjarファイルとして作成されます.
+通常,ビルド済みバイナリーは,hondaboard/build/libs/にjarファイルとして作成されます.
 
 v1.0.0のソースからビルドする場合,プロジェクトルートであるhondaboardから/build/libs/hondaboard-v1.0.0.jarです.
 
-## Step 1a リリースページからビルド済みバイナリーをダウンロード.
+デーモン化して実行する場合は,[こちら](#step-2l-デーモン化して実行linux).
+
+ただ実行する場合は,[こちら](#step-2a-ただ実行する).
+
+※WSLはSystemdが利用できず,WSL2も基本的には利用できないので,[Step 2a](#step-2a-ただ実行する)に移動してください.
+
+## Step 1w ソースコードをクローンしてビルド(Windows)
+
+Powershellあるいは,コマンドプロンプト(cmd)で以下のコマンドを実行します.
+Windowsに,gitがインストールされており,パスが通っている必要があります.
+パスが通っていない場合,gitを絶対パスで表現する必要があります.
+
+```powershell
+git clone https://github.com/marimelon/hondaboard.git
+
+cd hondaboard
+
+gradlew.bat build
+```
+
+gitが利用できない場合,[ここから](https://github.com/marimelon/hondaboard/archive/master.zip)zipファイルをDLしてください.
+
+通常,ビルド済みバイナリーは,hondaboard\build\libs\jarファイルとして作成されます.
+
+v1.0.0のソースからビルドする場合,プロジェクトルートであるhondaboardから\build\libs\hondaboard-v1.0.0.jarです.
+
+<!--デーモン化して実行する場合は,[こちら](#step-2w-デーモン化して実行windows).-->
+
+ただ実行する場合は,[こちら](#step-2a-ただ実行する).
+
+## Step 1a リリースページからビルド済みバイナリーをダウンロード
 
 以下から,最新版をダウンロード.
 
@@ -48,6 +81,8 @@ v1.0.0のソースからビルドする場合,プロジェクトルートであ�
 ## Step 2l デーモン化して実行(Linux)
 
 前提条件として,Javaの他にSystemdが利用可能である必要があります.
+
+※WSLはSystemdが利用できず,WSL2も基本的には利用できないので,[Step 2a](#step-2a-ただ実行する)に移動してください.
 
 サービスファイルの配置場所である/etc/systemd/system/に対して以下のサービスファイルを作成する必要があります.
 
@@ -109,7 +144,7 @@ sudo nano /etc/systemd/system/hondaboard.service
 
 として,開き,前述のサービスファイルを書き込んで保存します.
 
-サービスファイルの変更を適応するには,以下のコマンドを実行します.
+サービスファイルの変更を適用するには,以下のコマンドを実行します.
 
 ```bash
 sudo systemctl daemon-reload
@@ -145,15 +180,17 @@ sudo systemctl stop hondaboard.service
 sudo systemctl disable hondaboard.service
 ```
 
-<!-- ## Step 2w デーモン化して実行(Windows)
+[Step 3](#step-3-hondaboardにアクセスする)で確認してください.
+
+<!--これはダメそう-->
+<!--
+## Step 2w デーモン化して実行(Windows)
+
+```Powershell
+New-Service -Name "HondaBoard" -BinaryPathName "Javaのフルパス -jar ビルド済みバイナリーのパス --server.port=80" -DisplayName "HondaBoard" -StartupType "Automatic" -Description "This is hondaboard."
+```
 
 javaパスの確認.
-
-cmd.exeを使って確認する場合は,以下のコマンドを実行します.
-
-```cmd
-where java
-```
 
 Powershellを利用する場合は,以下です.
 
@@ -162,9 +199,17 @@ gcm java
 ```
 
 gcmは,Get-Commandのエイリアスです.
+
+表示はcmdの方が見やすいため,cmd.exeを使って確認する場合は,以下のコマンドを実行します.
+
+```cmd
+where java
+```
+
+[Step 3](#step-3-hondaboardにアクセスする)で確認してください.
 -->
 
-## Step 2a ただ実行する.
+## Step 2a ただ実行する
 
 ```bash
 java(パスが通っていない場合は絶対パス) -jar ビルド済みバイナリーまでの絶対パス或いは相対パス --server.port=ポート番号
@@ -188,7 +233,9 @@ Linuxシステムにおいて管理者権限が必要な場合は,コマンド�
 
 rootである場合,はsudoは不要です.
 
-## Step 3 hondaboardにアクセスする.
+[Step 3](#step-3-hondaboardにアクセスする)で確認してください.
+
+## Step 3 hondaboardにアクセスする
 
 http://サーバーIPアドレス:ポート番号
 
@@ -243,3 +290,11 @@ ufwを有効化するには以下のコマンドを実行します.
 ```bash
 sudo ufw enable
 ```
+
+## その他
+
+- HondaBoardのDBは,H2DBのファイル型を利用しています.
+
+- セットアップマニュアル通りに実行しているのならば,ビルド済みバイナリーと同じディレクトリーに,DBというディレクトリが作成され,その中のobanabd.mv.dbというファイルに保存されます.同じく,ユーザーがプロフィール画像を設定したその画像は,ビルド済みバイナリーと同じディレクトリーにimgというディレクトリが作成され,その中に保存されます.
+
+- bootrunを利用じて実行した場合は,プロジェクトルートであるhondaboardフォルダ直下に該当ディレクトリが生成されます.
