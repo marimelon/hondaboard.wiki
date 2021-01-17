@@ -14,7 +14,7 @@ headingDivider: 1
 
 [marimelon](https://github.com/marimelon) [Yutaro-B18016](https://github.com/Yutaro-B18016) <!--[e1b18004(除名)](https://github.com/e1b18004)-->
 
-# about HondaBoard
+# About HondaBoard
 
 HondaBoardは，共有リマインダー機能を有したチャットアプリケーションです．
 
@@ -25,6 +25,7 @@ HondaBoardは，共有リマインダー機能を有したチャットアプリ�
 閲覧のみであればログインなしで利用可能です．
 
 # 画面遷移
+<!-- style: img { max-height: 600px; }-->
 
 ![PageFlow](./images/PageFlow.svg)
 
